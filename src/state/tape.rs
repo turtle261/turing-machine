@@ -1,31 +1,35 @@
+use std::collections::VecDeque;
 use std::fmt::{Display, Error, Formatter};
 use std::iter::FromIterator;
 
 use crate::Symbol;
 
 /// [`Tape`] type is the main part of the [`crate::state::Configuration`]
-/// and it is based on the [`Vec`] type and has similar methods.
+/// and it is based on the [`VecDeque`] type and has similar methods.
 ///
 /// [`Tape`] can be created with the [`Tape::new`] method and [`IntoIterator`]
 /// object or with the [`Tape::from`] method as a [`Tape<char>`] but only
 /// for [`str`] and [`String`] types.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct Tape<S: Symbol> {
-    tape: Vec<S>,
+    tape: VecDeque<S>,
 }
 
 impl<S: Symbol> Tape<S> {
     /// Constructs a new [`Tape`] from [`IntoIterator`] object.
     #[rustfmt::skip]
     pub fn new(symbols: impl IntoIterator<Item = S>) -> Self {
-        Tape { tape: Vec::from_iter(symbols) }
+        Tape { tape: VecDeque::from_iter(symbols) }
     }
 
-    /// Returns an immutable [`Vec`] reference to the inner container.
-    ///
-    /// Zero cost method.
-    pub fn as_vec(&self) -> &Vec<S> {
-        &self.tape
+    /// Returns a [`Vec`] copy of the tape contents.
+    pub fn as_vec(&self) -> Vec<S> {
+        self.tape.iter().cloned().collect()
+    }
+
+    /// Returns an iterator over symbols.
+    pub fn iter(&self) -> std::collections::vec_deque::Iter<'_, S> {
+        self.tape.iter()
     }
 
     /// Returns [`Option::Some`] when the index is in the [`Tape`] bounds,
@@ -41,7 +45,13 @@ impl<S: Symbol> Tape<S> {
     /// # Panics
     /// Panics when the index is large then the [`Tape`] length.
     pub fn insert(&mut self, index: usize, element: S) {
-        self.tape.insert(index, element);
+        if index == 0 {
+            self.tape.push_front(element);
+        } else if index == self.tape.len() {
+            self.tape.push_back(element);
+        } else {
+            self.tape.insert(index, element);
+        }
     }
 
     /// Returns `true` if the [`Tape`] contains symbols, otherwise `false`.
@@ -64,15 +74,29 @@ impl<S: Symbol> Tape<S> {
     /// # Panics
     /// Panic if the index is out of bounds.
     pub fn set(&mut self, index: usize, element: S) {
-        self.tape[index] = element;
+        match self.tape.get_mut(index) {
+            Some(symbol) => *symbol = element,
+            None => panic!(
+                "set error: index out of bounds: the len is {} but the index is {}",
+                self.tape.len(),
+                index
+            ),
+        }
+    }
+
+    pub(crate) fn push_front(&mut self, symbol: S) {
+        self.tape.push_front(symbol);
+    }
+
+    pub(crate) fn push_back(&mut self, symbol: S) {
+        self.tape.push_back(symbol);
     }
 }
 
 impl<S: Symbol> Display for Tape<S> {
     #[rustfmt::skip]
     fn fmt(&self, f: &mut Formatter<'_>) -> Result<(), Error> {
-        write!(f, "{}", &self.tape.clone()
-                                  .into_iter()
+        write!(f, "{}", self.tape.iter()
                                   .map(|s| s.to_string())
                                   .collect::<String>())
     }

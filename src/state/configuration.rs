@@ -51,6 +51,9 @@ impl<S: Symbol> Configuration<S> {
     /// Returns a new [`Ok(Configuration)`] if the [`Tape`] is not empty
     /// otherwise an [`Err(String)`] with diagnostic information.
     pub fn new_std(tape: Tape<S>) -> Result<Self, String> {
+        if tape.is_empty() {
+            return Err("tape cannot be empty".to_string());
+        }
         let last = tape.len() - 1;
         Configuration::new(tape, last, State(1))
     }
@@ -124,13 +127,13 @@ impl<S: Symbol> Configuration<S> {
     /// changes self index.
     pub fn shift(&mut self, movement: Move, default: S) {
         match movement {
-            Move::Left if self.index == 0 => self.tape.insert(0, default),
+            Move::Left if self.index == 0 => self.tape.push_front(default),
             Move::Left => self.index -= 1,
             Move::None => {}
             Move::Right => {
                 self.index += 1;
                 if self.index == self.tape.len() {
-                    self.tape.insert(self.index, default);
+                    self.tape.push_back(default);
                 }
             }
         };

@@ -69,6 +69,40 @@ mod copy {
     }
 
     #[test]
+    fn success_insert_replace() {
+        let mut origin = Program::new(vec!['0', '1'], State(1));
+        origin
+            .insert(Instruction::new(
+                Head::new(State(1), '0'),
+                Tail::new(State(1), '0', Move::Right),
+            ))
+            .unwrap();
+
+        let replaced = origin
+            .insert(Instruction::new(
+                Head::new(State(1), '0'),
+                Tail::new(State(0), '1', Move::None),
+            ))
+            .unwrap()
+            .unwrap();
+
+        assert_eq!(
+            replaced,
+            Instruction::new(
+                Head::new(State(1), '0'),
+                Tail::new(State(1), '0', Move::Right),
+            )
+        );
+        assert_eq!(
+            origin.get(&Head::new(State(1), '0')).unwrap(),
+            Some(&Instruction::new(
+                Head::new(State(1), '0'),
+                Tail::new(State(0), '1', Move::None),
+            )),
+        );
+    }
+
+    #[test]
     #[should_panic]
     fn fail_insert_zero_head_state() {
         let mut origin = Program::new(vec!['0', '1'], State(1));
@@ -300,6 +334,40 @@ mod clone {
                 Tail::new(State(1), Box::new('0'), Move::Right),
             ))
             .unwrap();
+    }
+
+    #[test]
+    fn success_insert_replace() {
+        let mut origin = Program::new(vec![Box::new('0'), Box::new('1')], State(1));
+        origin
+            .insert(Instruction::new(
+                Head::new(State(1), Box::new('0')),
+                Tail::new(State(1), Box::new('0'), Move::Right),
+            ))
+            .unwrap();
+
+        let replaced = origin
+            .insert(Instruction::new(
+                Head::new(State(1), Box::new('0')),
+                Tail::new(State(0), Box::new('1'), Move::None),
+            ))
+            .unwrap()
+            .unwrap();
+
+        assert_eq!(
+            replaced,
+            Instruction::new(
+                Head::new(State(1), Box::new('0')),
+                Tail::new(State(1), Box::new('0'), Move::Right),
+            )
+        );
+        assert_eq!(
+            origin.get(&Head::new(State(1), Box::new('0'))).unwrap(),
+            Some(&Instruction::new(
+                Head::new(State(1), Box::new('0')),
+                Tail::new(State(0), Box::new('1'), Move::None),
+            )),
+        );
     }
 
     #[test]

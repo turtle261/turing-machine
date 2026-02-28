@@ -51,6 +51,9 @@ use crate::{Symbol, With};
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Program<S: Symbol> {
     container: Vec<Instruction<S>>,
+    // Holds indexes into `container` grouped by state id.
+    // `state_index[0]` is always empty because state `0` is the halting state.
+    state_index: Vec<Vec<usize>>,
     alphabet: Vec<S>,
     l_state: State,
 }
@@ -62,9 +65,9 @@ impl<S: Symbol> Program<S> {
     ///
     /// [`Program`] has a limited size by definition, so it can only hold `(STATES.count() - 1) * (ALPHABET.count())` [`Instruction`]s.
     pub fn new(alphabet: Vec<S>, l_state: State) -> Self {
-        let capacity = alphabet.len() * l_state.0;
-        let container = Vec::with_capacity(capacity);
-        Program { alphabet, container, l_state }
+        let container = Vec::new();
+        let state_index = vec![Vec::new(); l_state.0 + 1];
+        Program { alphabet, container, state_index, l_state }
     }
 
     /// Returns an [`Vec`] alphabet reference.
@@ -85,10 +88,19 @@ impl<S: Symbol> Program<S> {
                 head.state, self.l_state
             ));
         }
-        Ok(self
-            .container
-            .iter()
-            .find(|inst: &&Instruction<S>| &inst.head == head))
+        if head.state == State(0) {
+            return Ok(None);
+        }
+
+        let bucket = &self.state_index[head.state.0];
+        for &inst_idx in bucket {
+            let inst = &self.container[inst_idx];
+            if inst.head.symbol == head.symbol {
+                return Ok(Some(inst));
+            }
+        }
+
+        Ok(None)
     }
 
     /// Returns [`State`] the program last state.
@@ -128,14 +140,17 @@ impl<S: Symbol> Program<S> {
                 inst, self.l_state
             ));
         }
-        let position = self
-            .container
-            .iter()
-            .position(|cand: &Instruction<S>| cand.head == inst.head);
-        match position {
-            Some(index) => Ok(Some(replace(&mut self.container[index], inst))),
+
+        let bucket = &self.state_index[inst.head.state.0];
+        let slot = bucket.iter().copied().find(|&inst_idx| {
+            self.container[inst_idx].head.symbol == inst.head.symbol
+        });
+        match slot {
+            Some(inst_idx) => Ok(Some(replace(&mut self.container[inst_idx], inst))),
             None => {
+                let index = self.container.len();
                 self.container.push(inst);
+                self.state_index[self.container[index].head.state.0].push(index);
                 Ok(None)
             }
         }
@@ -156,34 +171,39 @@ impl<S: Symbol> With<Program<S>> for Program<S> {
     ///     but only if [`crate::instruction::Tail`] [`State`] not equals to `0`.
     /// 4. A new [`Program`] `l_state` is set to `self.l_state + other.l_state`.
     fn with(&self, other: &Program<S>) -> Result<Program<S>, String> {
+        let checked_add_state = |lhs: State, rhs: State| -> Result<State, String> {
+            lhs.0
+                .checked_add(rhs.0)
+                .map(State)
+                .ok_or_else(|| format!("with error: overflow on state add: {} + {}", lhs, rhs))
+        };
+
         if self.alphabet != other.alphabet {
             return Err(format!(
                 "extend error: alphabet {:?} and {:?} must be equal",
                 &self.alphabet, &other.alphabet
             ));
         }
-        let mut program = Program::new(self.alphabet.clone(), self.l_state + other.l_state);
-        // `self` and `other` are `Program` instances so it doesn't need to use insert method.
-        let extension = self.container.iter().map(|inst| match inst.tail.state {
-            State(0) => {
-                let mut inst = inst.clone();
-                inst.tail.state = self.l_state + State(1);
-                inst
-            }
-            _ => inst.clone(),
-        });
-        program.container.extend(extension);
+        let l_state = checked_add_state(self.l_state, other.l_state)?;
+        let mut program = Program::new(self.alphabet.clone(), l_state);
 
-        let extension = other.container.iter().map(|inst| {
-            let mut inst = inst.clone();
-            inst.head.state += self.l_state;
-            inst.tail.state += match inst.tail.state {
+        for source in &self.container {
+            let mut inst = source.clone();
+            if inst.tail.state == State(0) {
+                inst.tail.state = checked_add_state(self.l_state, State(1))?;
+            }
+            program.insert(inst)?;
+        }
+
+        for source in &other.container {
+            let mut inst = source.clone();
+            inst.head.state = checked_add_state(inst.head.state, self.l_state)?;
+            inst.tail.state = match inst.tail.state {
                 State(0) => State(0),
-                _ => self.l_state,
+                state => checked_add_state(state, self.l_state)?,
             };
-            inst
-        });
-        program.container.extend(extension);
+            program.insert(inst)?;
+        }
 
         Ok(program)
     }

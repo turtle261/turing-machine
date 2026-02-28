@@ -116,9 +116,8 @@ where
                 (old, new) if old == new => Move::None,
                 (old, new) => panic!(
                     "execute_once error: not all compare cases are covered for old {} and new {} indexes",
-                    old,
-                    new
-                )
+                    old, new
+                ),
             };
             let tail = Tail::new(next.state, next.get_symbol().clone(), movement);
             i_handler(&head, &tail);

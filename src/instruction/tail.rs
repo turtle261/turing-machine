@@ -1,7 +1,7 @@
 use std::fmt::{Display, Error, Formatter};
 
-use crate::instruction::{Move, State};
 use crate::Symbol;
+use crate::instruction::{Move, State};
 
 /// Tail is the second part of [`crate::instruction::Instruction`]
 /// and is used as a container for the [`State`], the [`Symbol`], and the [`Move`].

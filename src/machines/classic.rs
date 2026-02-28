@@ -70,7 +70,7 @@ impl<S: Symbol> TuringMachine<S> for Classic<S> {
                 return Err(format!(
                     "uncovered case: have no tail for head ({}) in program",
                     head
-                ))
+                ));
             }
         };
         conf.state = inst.tail.state;
@@ -97,7 +97,7 @@ impl<S: Symbol> TuringMachine<S> for Classic<S> {
                     return Err(format!(
                         "uncovered case: have no tail for head ({}) in program",
                         head
-                    ))
+                    ));
                 }
             };
             conf.state = inst.tail.state;

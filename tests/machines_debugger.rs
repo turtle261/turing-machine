@@ -2,11 +2,11 @@ use std::cell::RefCell;
 use std::ops::Deref;
 use std::rc::Rc;
 
+use turing_machine::TuringMachine;
 use turing_machine::instruction::{Move, State};
 use turing_machine::machines::{Classic, Debugger};
 use turing_machine::program::{Extend, Program};
 use turing_machine::state::{Configuration, Tape};
-use turing_machine::TuringMachine;
 
 #[cfg(test)]
 mod copy {

@@ -1,8 +1,8 @@
+use turing_machine::TuringMachine;
 use turing_machine::instruction::{Move, State};
 use turing_machine::machines::Classic;
 use turing_machine::program::{Extend, Program};
 use turing_machine::state::{Configuration, Tape};
-use turing_machine::TuringMachine;
 
 // For more comfortable coding, use Result<(), String>:
 // `?` postfix symbol is better then `.unwrap()` postfix method call.

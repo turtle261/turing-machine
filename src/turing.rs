@@ -1,6 +1,6 @@
+use crate::Symbol;
 use crate::instruction::State;
 use crate::state::{Configuration, Tape};
-use crate::Symbol;
 
 /// Provides ability to execute [`crate::state::Configuration`]s and translate
 /// [`crate::state::Tape`]s.

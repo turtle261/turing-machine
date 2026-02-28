@@ -1,8 +1,8 @@
 use std::fmt::{Display, Error, Formatter};
 
+use crate::Symbol;
 use crate::instruction::{Move, State};
 use crate::state::Tape;
-use crate::Symbol;
 
 /// [`Configuration`] is a struct that represents the state of a Turing machine.
 /// Machines do not implement their state as a part of themselves;

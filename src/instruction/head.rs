@@ -1,5 +1,5 @@
-use crate::instruction::State;
 use crate::Symbol;
+use crate::instruction::State;
 
 use std::fmt::{Display, Error, Formatter};
 

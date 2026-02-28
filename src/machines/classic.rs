@@ -23,9 +23,9 @@ impl<S: Symbol> Classic<S> {
     /// # Examples
     /// Trying to return the new machine with a mismatched default symbol:
     /// ```rust
-    /// use turing_machine_rs::instruction::State;
-    /// use turing_machine_rs::machines::Classic;
-    /// use turing_machine_rs::program::Program;
+    /// use turing_machine::instruction::State;
+    /// use turing_machine::machines::Classic;
+    /// use turing_machine::program::Program;
     ///
     /// let program = Program::new(vec!['0', '1'], State(1));
     /// let machine = Classic::new(program, '!');
@@ -35,9 +35,9 @@ impl<S: Symbol> Classic<S> {
     ///
     /// Successful creation:
     /// ```rust
-    /// use turing_machine_rs::instruction::State;
-    /// use turing_machine_rs::machines::Classic;
-    /// use turing_machine_rs::program::Program;
+    /// use turing_machine::instruction::State;
+    /// use turing_machine::machines::Classic;
+    /// use turing_machine::program::Program;
     ///
     /// let program = Program::new(vec!['0', '1'], State(1));
     /// let machine = Classic::new(program, '0');

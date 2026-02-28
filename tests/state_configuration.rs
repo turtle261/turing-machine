@@ -1,5 +1,5 @@
-use turing_machine_rs::instruction::{Move, State};
-use turing_machine_rs::state::{Configuration, Tape};
+use turing_machine::instruction::{Move, State};
+use turing_machine::state::{Configuration, Tape};
 
 #[cfg(test)]
 mod copy {

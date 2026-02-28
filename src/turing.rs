@@ -12,13 +12,13 @@ use crate::Symbol;
 ///
 /// # Examples
 /// ```rust
-/// extern crate turing_machine_rs;
+/// extern crate turing_machine;
 ///
-/// use turing_machine_rs::instruction::{Move, State};
-/// use turing_machine_rs::machines::Classic;
-/// use turing_machine_rs::program::{Extend, Program};
-/// use turing_machine_rs::state::Tape;
-/// use turing_machine_rs::TuringMachine;
+/// use turing_machine::instruction::{Move, State};
+/// use turing_machine::machines::Classic;
+/// use turing_machine::program::{Extend, Program};
+/// use turing_machine::state::Tape;
+/// use turing_machine::TuringMachine;
 ///
 /// fn main() -> Result<(), String> {
 ///    let alphabet = vec!['t', 'e', 's', 'n', 'i', 'c', 'e', '_'];
@@ -67,11 +67,11 @@ pub trait TuringMachine<S: Symbol> {
     ///
     /// # Examples
     /// ```rust
-    /// use turing_machine_rs::instruction::{Move, State};
-    /// use turing_machine_rs::machines::Classic;
-    /// use turing_machine_rs::program::{Extend, Program};
-    /// use turing_machine_rs::state::{Configuration, Tape};
-    /// use turing_machine_rs::TuringMachine;
+    /// use turing_machine::instruction::{Move, State};
+    /// use turing_machine::machines::Classic;
+    /// use turing_machine::program::{Extend, Program};
+    /// use turing_machine::state::{Configuration, Tape};
+    /// use turing_machine::TuringMachine;
     ///
     /// fn main() -> Result<(), String> {
     ///     let mut program = Program::new(vec!['0', '1'], State(3));

@@ -7,7 +7,7 @@
 //! # Examples
 //! Creating a new [`Instruction`] through the [`Instruction::new`] method:
 //! ```rust
-//! use turing_machine_rs::instruction::{Head, Instruction, Move, State, Tail};
+//! use turing_machine::instruction::{Head, Instruction, Move, State, Tail};
 //!
 //! let head = Head::new(State(1), '0');
 //! let tail = Tail::new(State(0), '0', Move::Right);
@@ -18,7 +18,7 @@
 //!
 //! Creating a new [`Instruction`] through the [`Instruction::build`] method:
 //! ```rust
-//! use turing_machine_rs::instruction::{Instruction, Move, State};
+//! use turing_machine::instruction::{Instruction, Move, State};
 //!
 //! let inst = Instruction::build(State(1), '0', State(0), '0', Move::Right);
 //! ```

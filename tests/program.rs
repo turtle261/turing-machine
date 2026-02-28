@@ -1,6 +1,6 @@
-use turing_machine_rs::instruction::{Head, Instruction, Move, State, Tail};
-use turing_machine_rs::program::{Extend, Program};
-use turing_machine_rs::With;
+use turing_machine::instruction::{Head, Instruction, Move, State, Tail};
+use turing_machine::program::{Extend, Program};
+use turing_machine::With;
 
 #[cfg(test)]
 mod copy {

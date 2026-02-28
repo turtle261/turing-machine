@@ -2,11 +2,11 @@ use std::cell::RefCell;
 use std::ops::Deref;
 use std::rc::Rc;
 
-use turing_machine_rs::instruction::{Move, State};
-use turing_machine_rs::machines::{Classic, Debugger};
-use turing_machine_rs::program::{Extend, Program};
-use turing_machine_rs::state::{Configuration, Tape};
-use turing_machine_rs::TuringMachine;
+use turing_machine::instruction::{Move, State};
+use turing_machine::machines::{Classic, Debugger};
+use turing_machine::program::{Extend, Program};
+use turing_machine::state::{Configuration, Tape};
+use turing_machine::TuringMachine;
 
 #[cfg(test)]
 mod copy {
@@ -48,6 +48,32 @@ mod copy {
         debugger.execute_once(conf).unwrap();
 
         assert_eq!(String::from("cci"), buffer.deref().borrow().as_ref());
+    }
+
+    #[test]
+    fn set_handlers_left_move() {
+        let mut program = Program::new(vec![' ', 'A'], State(1));
+        program.extend([(1, ' ', 1, 'A', Move::Left)]).unwrap();
+        let machine = Classic::new(program, ' ').unwrap();
+        let mut debugger = Debugger::new(machine);
+
+        let conf = Configuration::new(Tape::from("   "), 1, State(1)).unwrap();
+        let buffer = Rc::new(RefCell::new(String::new()));
+
+        let i_buffer = buffer.clone();
+        debugger.set_i_handler(move |_, tail| {
+            let mut buffer = i_buffer.borrow_mut();
+            if tail.movement == Move::Left {
+                buffer.push('L');
+            } else if tail.movement == Move::Right {
+                buffer.push('R');
+            } else {
+                buffer.push('N');
+            }
+        });
+        debugger.execute_once(conf).unwrap();
+
+        assert_eq!(String::from("L"), buffer.deref().borrow().as_ref());
     }
 }
 

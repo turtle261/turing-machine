@@ -12,6 +12,12 @@ mod copy {
     }
 
     #[test]
+    #[should_panic(expected = "state index length overflow")]
+    fn fail_creation_state_index_overflow() {
+        let _ = Program::new(vec![' '], State(usize::MAX));
+    }
+
+    #[test]
     fn alphabet() {
         let program = Program::new(vec![' '], State(1));
         assert_eq!(program.alphabet(), &vec![' ']);
@@ -66,6 +72,40 @@ mod copy {
                 Tail::new(State(1), '0', Move::Right),
             ))
             .unwrap();
+    }
+
+    #[test]
+    fn success_insert_replace() {
+        let mut origin = Program::new(vec!['0', '1'], State(1));
+        origin
+            .insert(Instruction::new(
+                Head::new(State(1), '0'),
+                Tail::new(State(1), '0', Move::Right),
+            ))
+            .unwrap();
+
+        let replaced = origin
+            .insert(Instruction::new(
+                Head::new(State(1), '0'),
+                Tail::new(State(0), '1', Move::None),
+            ))
+            .unwrap()
+            .unwrap();
+
+        assert_eq!(
+            replaced,
+            Instruction::new(
+                Head::new(State(1), '0'),
+                Tail::new(State(1), '0', Move::Right),
+            )
+        );
+        assert_eq!(
+            origin.get(&Head::new(State(1), '0')).unwrap(),
+            Some(&Instruction::new(
+                Head::new(State(1), '0'),
+                Tail::new(State(0), '1', Move::None),
+            )),
+        );
     }
 
     #[test]
@@ -300,6 +340,40 @@ mod clone {
                 Tail::new(State(1), Box::new('0'), Move::Right),
             ))
             .unwrap();
+    }
+
+    #[test]
+    fn success_insert_replace() {
+        let mut origin = Program::new(vec![Box::new('0'), Box::new('1')], State(1));
+        origin
+            .insert(Instruction::new(
+                Head::new(State(1), Box::new('0')),
+                Tail::new(State(1), Box::new('0'), Move::Right),
+            ))
+            .unwrap();
+
+        let replaced = origin
+            .insert(Instruction::new(
+                Head::new(State(1), Box::new('0')),
+                Tail::new(State(0), Box::new('1'), Move::None),
+            ))
+            .unwrap()
+            .unwrap();
+
+        assert_eq!(
+            replaced,
+            Instruction::new(
+                Head::new(State(1), Box::new('0')),
+                Tail::new(State(1), Box::new('0'), Move::Right),
+            )
+        );
+        assert_eq!(
+            origin.get(&Head::new(State(1), Box::new('0'))).unwrap(),
+            Some(&Instruction::new(
+                Head::new(State(1), Box::new('0')),
+                Tail::new(State(0), Box::new('1'), Move::None),
+            )),
+        );
     }
 
     #[test]

@@ -65,6 +65,12 @@ mod copy {
     }
 
     #[test]
+    fn fail_std_creation_empty_tape() {
+        let conf = Configuration::new_std(Tape::from(""));
+        assert!(conf.is_err());
+    }
+
+    #[test]
     fn creation_equality() {
         let tape = Tape::from("test");
 
@@ -246,6 +252,12 @@ mod clone {
         );
 
         assert_eq!(expected, conf);
+    }
+
+    #[test]
+    fn fail_std_creation_empty_tape() {
+        let conf = Configuration::new_std(Tape::new(std::iter::empty::<Box<char>>()));
+        assert!(conf.is_err());
     }
 
     #[test]

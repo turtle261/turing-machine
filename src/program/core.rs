@@ -65,8 +65,12 @@ impl<S: Symbol> Program<S> {
     ///
     /// [`Program`] has a limited size by definition, so it can only hold `(STATES.count() - 1) * (ALPHABET.count())` [`Instruction`]s.
     pub fn new(alphabet: Vec<S>, l_state: State) -> Self {
+        let state_index_len = l_state
+            .0
+            .checked_add(1)
+            .expect("new error: state index length overflow");
         let container = Vec::new();
-        let state_index = vec![Vec::new(); l_state.0 + 1];
+        let state_index = vec![Vec::new(); state_index_len];
         Program { alphabet, container, state_index, l_state }
     }
 

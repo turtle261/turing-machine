@@ -12,6 +12,12 @@ mod copy {
     }
 
     #[test]
+    #[should_panic(expected = "state index length overflow")]
+    fn fail_creation_state_index_overflow() {
+        let _ = Program::new(vec![' '], State(usize::MAX));
+    }
+
+    #[test]
     fn alphabet() {
         let program = Program::new(vec![' '], State(1));
         assert_eq!(program.alphabet(), &vec![' ']);

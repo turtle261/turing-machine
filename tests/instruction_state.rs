@@ -1,4 +1,4 @@
-use turing_machine_rs::instruction::State;
+use turing_machine::instruction::State;
 
 // Very small test to see if the state source code is broken
 #[test]

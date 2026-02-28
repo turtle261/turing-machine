@@ -1,8 +1,8 @@
-use turing_machine_rs::instruction::{Head, Instruction, Move, State, Tail};
-use turing_machine_rs::machines::Classic;
-use turing_machine_rs::program::{Extend, Program};
-use turing_machine_rs::state::{Configuration, Tape};
-use turing_machine_rs::{TuringMachine, With};
+use turing_machine::instruction::{Head, Instruction, Move, State, Tail};
+use turing_machine::machines::Classic;
+use turing_machine::program::{Extend, Program};
+use turing_machine::state::{Configuration, Tape};
+use turing_machine::{TuringMachine, With};
 
 #[cfg(test)]
 mod copy {

@@ -1,4 +1,4 @@
-use turing_machine_rs::instruction::{Head, Instruction, Move, State, Tail};
+use turing_machine::instruction::{Head, Instruction, Move, State, Tail};
 
 #[cfg(test)]
 mod copy {

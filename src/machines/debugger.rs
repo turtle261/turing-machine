@@ -16,11 +16,11 @@ type IHandler<S> = Box<dyn Fn(&Head<S>, &Tail<S>)>;
 /// use std::ops::Deref;
 /// use std::rc::Rc;
 ///
-/// use turing_machine_rs::TuringMachine;
-/// use turing_machine_rs::instruction::{Move, State};
-/// use turing_machine_rs::machines::{Debugger, Classic};
-/// use turing_machine_rs::program::{Extend, Program};
-/// use turing_machine_rs::state::{Configuration, Tape};
+/// use turing_machine::TuringMachine;
+/// use turing_machine::instruction::{Move, State};
+/// use turing_machine::machines::{Debugger, Classic};
+/// use turing_machine::program::{Extend, Program};
+/// use turing_machine::state::{Configuration, Tape};
 ///
 /// fn main() -> Result<(), String> {
 ///     let mut program = Program::new(vec![' '], State(1));
@@ -111,13 +111,13 @@ where
             let head = Head::new(conf.state, conf.get_symbol().clone());
             let movement = match (conf.index(), next.index()) {
                 (old, new) if old < new => Move::Right,
+                (old, new) if old > new => Move::Left,
+                (old, new) if old == new && conf.len() < next.len() => Move::Left,
                 (old, new) if old == new => Move::None,
-                (old, new) if old > new => Move::Right,
                 (old, new) => panic!(
                     "execute_once error: not all compare cases are covered for old {} and new {} indexes",
-                    old,
-                    new
-                )
+                    old, new
+                ),
             };
             let tail = Tail::new(next.state, next.get_symbol().clone(), movement);
             i_handler(&head, &tail);

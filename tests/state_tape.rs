@@ -1,4 +1,4 @@
-use turing_machine_rs::state::Tape;
+use turing_machine::state::Tape;
 
 #[cfg(test)]
 mod copy {

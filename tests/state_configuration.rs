@@ -1,5 +1,5 @@
-use turing_machine_rs::instruction::{Move, State};
-use turing_machine_rs::state::{Configuration, Tape};
+use turing_machine::instruction::{Move, State};
+use turing_machine::state::{Configuration, Tape};
 
 #[cfg(test)]
 mod copy {
@@ -65,6 +65,12 @@ mod copy {
     }
 
     #[test]
+    fn fail_std_creation_empty_tape() {
+        let conf = Configuration::new_std(Tape::from(""));
+        assert!(conf.is_err());
+    }
+
+    #[test]
     fn creation_equality() {
         let tape = Tape::from("test");
 
@@ -108,15 +114,15 @@ mod copy {
         let mut conf = Configuration::new_std(tape).unwrap();
 
         conf.shift(Move::Right, '!'); // test!
-                                      // ----^
+        // ----^
         conf.shift(Move::Left, ' '); // test!
-                                     // ---^
+        // ---^
         conf.shift(Move::Left, ' '); // test!
-                                     // --^
+        // --^
         conf.shift(Move::Left, ' '); // test!
-                                     // -^
+        // -^
         conf.shift(Move::Left, ' '); // test!
-                                     // ^
+        // ^
         conf.set_symbol('T');
 
         let expected = Configuration::new(Tape::from("Test!"), 0, State(1)).unwrap();
@@ -132,7 +138,7 @@ mod copy {
 
         let mut conf = conf.clone();
         conf.shift(Move::Right, '!'); // test!
-                                      // ----^
+        // ----^
         assert_eq!(conf.len(), tape.len() + 1);
     }
 
@@ -150,15 +156,15 @@ mod copy {
         let _ = conf.get_symbol();
 
         conf.shift(Move::Right, ' '); // Test
-                                      // ^
+        // ^
         conf.shift(Move::Right, ' '); // Test
-                                      // -^
+        // -^
         conf.shift(Move::Right, ' '); // Test
-                                      // --^
+        // --^
         conf.shift(Move::Right, ' '); // Test
-                                      // ---^
+        // ---^
         conf.shift(Move::Right, '!'); // Test!
-                                      // ----^
+        // ----^
         let _ = conf.len();
 
         assert_eq!(conf.state, State(1));
@@ -249,6 +255,12 @@ mod clone {
     }
 
     #[test]
+    fn fail_std_creation_empty_tape() {
+        let conf = Configuration::new_std(Tape::new(std::iter::empty::<Box<char>>()));
+        assert!(conf.is_err());
+    }
+
+    #[test]
     fn creation_equality() {
         let tape = Tape::new("test".chars().map(|ch| Box::new(ch)));
 
@@ -303,15 +315,15 @@ mod clone {
         let mut conf = Configuration::new_std(tape).unwrap();
 
         conf.shift(Move::Right, Box::new('!')); // test!
-                                                // ----^
+        // ----^
         conf.shift(Move::Left, Box::new(' ')); // test!
-                                               // ---^
+        // ---^
         conf.shift(Move::Left, Box::new(' ')); // test!
-                                               // --^
+        // --^
         conf.shift(Move::Left, Box::new(' ')); // test!
-                                               // -^
+        // -^
         conf.shift(Move::Left, Box::new(' ')); // test!
-                                               // ^
+        // ^
         conf.set_symbol(Box::new('T'));
 
         let expected = Configuration::new(
@@ -332,7 +344,7 @@ mod clone {
 
         let mut conf = conf.clone();
         conf.shift(Move::Right, Box::new('!')); // test!
-                                                // ----^
+        // ----^
         assert_eq!(conf.len(), tape.len() + 1);
     }
 
@@ -350,15 +362,15 @@ mod clone {
         let _ = conf.get_symbol();
 
         conf.shift(Move::Right, Box::new(' ')); // Test
-                                                // ^
+        // ^
         conf.shift(Move::Right, Box::new(' ')); // Test
-                                                // -^
+        // -^
         conf.shift(Move::Right, Box::new(' ')); // Test
-                                                // --^
+        // --^
         conf.shift(Move::Right, Box::new(' ')); // Test
-                                                // ---^
+        // ---^
         conf.shift(Move::Right, Box::new('!')); // Test!
-                                                // ----^
+        // ----^
         let _ = conf.len();
 
         assert_eq!(conf.state, State(1));

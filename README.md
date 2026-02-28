@@ -31,13 +31,13 @@ Turing Machine RS includes a "Classic" realization for Turing Machine (a minimal
 This is a simple example of a Turing Machine that replaces `nice` by `test` and `test` by `nice` words.
 
 ```rust
-extern crate turing_machine_rs;
+extern crate turing_machine;
 
-use turing_machine_rs::instruction::{Move, State};
-use turing_machine_rs::machines::Classic;
-use turing_machine_rs::program::{Extend, Program};
-use turing_machine_rs::state::Tape;
-use turing_machine_rs::TuringMachine;
+use turing_machine::instruction::{Move, State};
+use turing_machine::machines::Classic;
+use turing_machine::program::{Extend, Program};
+use turing_machine::state::Tape;
+use turing_machine::TuringMachine;
 
 // For more comfortable coding, use Result<(), String>:
 // `?` postfix symbol is better then `.unwrap()` postfix method call.

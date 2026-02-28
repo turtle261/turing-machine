@@ -1,10 +1,8 @@
-extern crate turing_machine_rs;
-
-use turing_machine_rs::instruction::{Move, State};
-use turing_machine_rs::machines::Classic;
-use turing_machine_rs::program::{Extend, Program};
-use turing_machine_rs::state::Tape;
-use turing_machine_rs::TuringMachine;
+use turing_machine::TuringMachine;
+use turing_machine::instruction::{Move, State};
+use turing_machine::machines::Classic;
+use turing_machine::program::{Extend, Program};
+use turing_machine::state::Tape;
 
 // For more comfortable coding, use Result<(), String>:
 // `?` postfix symbol is better then `.unwrap()` postfix method call.

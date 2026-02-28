@@ -1,4 +1,4 @@
-use turing_machine_rs::instruction::{Move, State, Tail};
+use turing_machine::instruction::{Move, State, Tail};
 mod copy {
     use super::*;
 
